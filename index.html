@@ -83,6 +83,14 @@ body{
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.6rem,1.8svh,1.2rem);
   min-height:clamp(9rem,25svh,17rem);
 }
+.nombres{
+  --n:min(11vw,7svh,4.6rem);
+  font-size:var(--n);font-weight:900;font-stretch:108%;line-height:.9;letter-spacing:-.02em;white-space:nowrap;
+  margin-top:calc(-.62em - clamp(.8rem,2.4svh,2.2rem));color:var(--rojo);
+  filter:drop-shadow(.05em 0 0 #fff) drop-shadow(-.05em 0 0 #fff) drop-shadow(0 .05em 0 #fff) drop-shadow(0 -.05em 0 #fff);
+}
+.nombres span:first-child{color:var(--azul)}
+.nombres i{font-style:normal;color:#C98A00}
 h1{font-size:clamp(1.1rem,2.6svh,1.7rem);font-weight:600;line-height:1.2;text-wrap:balance}
 .cuenta{display:flex;justify-content:center;gap:clamp(.9rem,5vw,3.2rem)}
 .cuenta div{min-width:1.15em;font-size:min(23vw,15svh,9rem)}
@@ -147,8 +155,12 @@ button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
 .fotos button{grid-column:span 3;padding:0;min-height:0;aspect-ratio:3/4;cursor:zoom-in}
 .fotos button.ancha,.fotos button:first-child:nth-last-child(odd),.fotos button[aria-expanded=true]{grid-column:span 6;aspect-ratio:auto}
 .fotos button[aria-expanded=true]{cursor:zoom-out}
+.fotos video{width:100%;height:100%;display:block;object-fit:cover}
 .fotos img{width:100%;height:100%;display:block;object-fit:cover}
-.despedida{padding:2rem 1.25rem 4rem;text-align:center;font-size:1.15rem;line-height:1.6;max-width:40ch;margin:auto}
+.despedida{padding:2.2rem 1.25rem 5rem;text-align:center;font-size:1.2rem;line-height:1.55;max-width:34rem;margin:auto;text-wrap:balance}
+.despedida[hidden]{display:none}
+.despedida strong{display:block;font-size:clamp(2.7rem,13.5vw,5rem);font-weight:900;font-stretch:100%;line-height:1;letter-spacing:-.02em;color:var(--rojo);margin:1.8rem 0 1.2rem}
+.despedida span{font-size:1.5rem;font-weight:700}
 
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
@@ -194,6 +206,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 </div>
 
 <main class="charco">
+  <p class="nombres"><span>Malena</span> <i>y</i> <span>Mikel</span></p>
   <h1 class="normal">Para el fin de año en Uruguay faltan</h1>
   <div class="cuenta normal" role="timer" aria-live="off">
     <div><b id="h">--</b><small id="lh">horas</small></div>
@@ -225,7 +238,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
     <p id="aviso" role="status"></p>
   </form>
   <div id="meses"></div>
-  <p class="despedida" id="despedida" hidden></p>
+  <div class="despedida" id="despedida" hidden></div>
 </dialog>
 
 <canvas id="lluvia" aria-hidden="true"></canvas>
@@ -342,7 +355,10 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
     if(!$('candado').hidden) $('palabra').focus();
   });
   $('cerrar').addEventListener('click',function(){ $('album').close(); });
-  $('album').addEventListener('close',function(){ document.documentElement.style.overflow=''; });
+  $('album').addEventListener('close',function(){
+    document.documentElement.style.overflow='';
+    document.querySelectorAll('.fotos video').forEach(function(v){ v.pause(); });
+  });
 
   $('candado').addEventListener('submit',function(e){
     e.preventDefault();
@@ -363,20 +379,29 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
     $('candado').hidden=true;
     pon($('t-album'),H.titulo||'Nuestro 2026');
     if(H.intro){ pon($('intro'),H.intro); $('intro').hidden=false; }
-    if(H.final){ pon($('despedida'),H.final); $('despedida').hidden=false; }
+    if(H.final){ var z=$('despedida'); z.appendChild(nodo('p','',H.final)); if(H.amor) z.appendChild(nodo('strong','',H.amor)); if(H.firma) z.appendChild(nodo('span','',H.firma)); z.hidden=false; }
     // cada foto se descifra al acercarse a la pantalla
     var ojo=new IntersectionObserver(function(es){ es.forEach(function(v){
       if(!v.isIntersecting) return; ojo.unobserve(v.target);
       var i=v.target.firstChild;
-      abre(i.dataset.src).then(function(b){ i.src=URL.createObjectURL(new Blob([b],{type:'image/webp'})); }).catch(function(){ ojo.observe(v.target); });
+      abre(i.dataset.src).then(function(b){ i.src=URL.createObjectURL(new Blob([b],{type:i.dataset.tipo})); }).catch(function(){ ojo.observe(v.target); });
     }); },{root:$('album'),rootMargin:'900px 0px'});
     H.meses.forEach(function(m){
       var a=nodo('article',m.sobrio?'mes sobrio':'mes'), h=nodo('h3','',m.mes); if(m.titulo) h.appendChild(nodo('small','',m.titulo)); a.appendChild(h);
       var g=nodo('div','fotos');
       (m.fotos||[]).forEach(function(f){
-        var i=new Image(f.w,f.h); i.alt=f.alt||''; i.decoding='async'; i.dataset.src=f.src;
+        var i;
+        if(f.video){
+          i=document.createElement('video'); i.width=f.w; i.height=f.h; i.muted=true; i.loop=true; i.playsInline=true; i.autoplay=!quieto;
+          i.setAttribute('muted',''); i.setAttribute('playsinline',''); i.setAttribute('aria-label',f.alt||'');
+          i.style.aspectRatio=f.w+'/'+f.h; i.dataset.tipo='video/mp4';
+        } else { i=new Image(f.w,f.h); i.alt=f.alt||''; i.decoding='async'; i.dataset.tipo='image/webp'; }
+        i.dataset.src=f.src;
         var b=nodo('button',f.ancha?'ancha':''); b.type='button'; b.setAttribute('aria-expanded','false'); b.appendChild(i); g.appendChild(b); ojo.observe(b);
-        b.addEventListener('click',function(){ b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true')); });
+        b.addEventListener('click',function(){
+          if(f.video){ if(i.paused) i.play(); else i.pause(); return; }
+          b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'));
+        });
       });
       if(g.firstChild) a.appendChild(g);
       var t=nodo('div','texto'); (m.texto||[]).forEach(function(p){ t.appendChild(nodo('p','',p)); }); a.appendChild(t);
