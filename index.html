@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cuenta atrás para el fin de año en Uruguay</title>
+<meta name="description" content="España ya está en 2027. En Uruguay todavía es 2026. Mira cuánto falta.">
+<meta property="og:title" content="Cuenta atrás para el fin de año en Uruguay">
+<meta property="og:description" content="España ya está en 2027. En Uruguay todavía es 2026. Mira cuánto falta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://mikacelber.github.io/male-findea-o2026/">
+<meta property="og:image" content="https://mikacelber.github.io/male-findea-o2026/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#AA151B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23AA151B' d='M0 0h16v32H0z'/%3E%3Cpath fill='%23F1BF00' d='M0 8h16v16H0z'/%3E%3Cpath fill='%23fff' d='M16 0h16v32H16z'/%3E%3Cpath fill='%230038A8' d='M16 4h16v4H16zM16 24h16v4H16z'/%3E%3Ccircle cx='24' cy='16' r='5' fill='%23FCD116'/%3E%3C/svg%3E">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{
+  font-family:Archivo;src:url(fuentes/archivo.woff2) format("woff2");
+  font-weight:100 900;font-stretch:62% 125%;font-display:swap;
+}
+:root{
+  --rojo:#AA151B; --gualda:#F1BF00; --granate:#6E0A10;
+  --azul:#0038A8; --blanco:#FFFFFF; --sol:#FCD116; --charco:#04213F;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{
+  font-family:Archivo,"Arial Black",Arial,sans-serif;
+  background:var(--charco);color:var(--blanco);
+  min-height:100vh;min-height:100svh;
+  display:grid;grid-template:"es" minmax(auto,1fr) "cd" auto "uy" minmax(auto,1fr) / 1fr;
+  overflow-x:hidden;-webkit-text-size-adjust:100%;
+}
+
+/* Las dos mitades: cada una es su bandera */
+.pais{display:grid;grid-template-rows:minmax(1.5rem,1fr) auto minmax(1.5rem,1fr);min-width:0;container-type:inline-size}
+.es{grid-area:es;background:var(--rojo)}
+.uy{grid-area:uy;background:var(--blanco)}
+.franja{
+  grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:clamp(.5rem,1.8svh,1.2rem);padding:clamp(.7rem,2svh,1.5rem) 1rem;text-align:center;
+}
+.es .franja{background:var(--gualda);color:var(--granate)}
+.uy .franja{background:var(--blanco);color:var(--azul)}
+/* 9 franjas en total: 4 arriba, la blanca ancha y 4 abajo */
+.rayas{background:linear-gradient(var(--blanco) 25%,var(--azul) 0 50%,var(--blanco) 0 75%,var(--azul) 0)}
+.rayas.abajo{grid-row:3;background:linear-gradient(var(--azul) 25%,var(--blanco) 0 50%,var(--azul) 0 75%,var(--blanco) 0)}
+
+h2{font-size:clamp(1.05rem,2.6svh,1.7rem);font-weight:650;font-stretch:100%;line-height:1.1}
+.hora{font-size:clamp(.95rem,2.1svh,1.3rem);font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
+
+.anio{
+  --t:min(27cqi,17svh);
+  font-size:var(--t);font-weight:900;font-stretch:115%;line-height:.76;
+  display:flex;align-items:center;justify-content:center;letter-spacing:-.02em;
+}
+.anio svg{display:block;flex:none;overflow:visible}
+.reloj{width:.74em;height:.74em;margin:0 .05em 0 .03em}
+.solazo{width:.94em;height:.94em;margin:-.1em -.03em -.1em -.04em}
+.rollo{display:block;height:.76em;overflow:hidden}
+.rollo span{display:block;height:.76em;transition:transform 1.1s cubic-bezier(.7,0,.2,1)}
+.llego .rollo span{transform:translateY(-100%)}
+.rayos{transform-origin:100px 100px;animation:giro 90s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+
+/* El charco, entre las dos orillas */
+.charco{
+  grid-area:cd;background:var(--charco);text-align:center;
+  padding:clamp(.8rem,2.4svh,2.2rem) 1rem clamp(.8rem,2.2svh,2rem);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.6rem,1.8svh,1.2rem);
+  min-height:clamp(9.5rem,27svh,17rem);
+}
+h1{font-size:clamp(1.1rem,2.6svh,1.7rem);font-weight:600;line-height:1.2;text-wrap:balance}
+.cuenta{display:flex;justify-content:center;gap:clamp(.9rem,5vw,3.2rem)}
+.cuenta div{min-width:1.15em;font-size:min(23vw,15svh,9rem)}
+.cuenta b{display:block;font-weight:800;font-stretch:72%;line-height:.8;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.cuenta small{display:block;font-size:clamp(.9rem,2svh,1.15rem);font-weight:450;margin-top:.55rem;line-height:1.1}
+
+.final{display:none;flex-direction:column;align-items:center;gap:1rem}
+.final strong{font-size:min(24vw,17svh,10rem);font-weight:900;font-stretch:80%;line-height:.8;font-variant-numeric:tabular-nums}
+.uvas{display:flex;gap:clamp(.25rem,1.4vw,.6rem);list-style:none;padding:0}
+.uvas li{width:clamp(1.15rem,5.4vw,2rem);aspect-ratio:1;border-radius:50%;background:#A9C64A;box-shadow:inset -.18em -.2em 0 #7F9C2B;transition:transform .28s ease-in,opacity .28s}
+.uvas li.comida{transform:scale(0);opacity:0}
+
+.fiesta{display:none;flex-direction:column;align-items:center;gap:.9rem}
+.fiesta p:first-child{font-size:min(14.5vw,11svh,7rem);font-weight:900;font-stretch:88%;line-height:.95;color:var(--sol)}
+.fiesta p{font-size:clamp(1rem,2.1svh,1.2rem);line-height:1.4;max-width:34ch;text-wrap:balance}
+button{
+  font:600 1rem/1 Archivo,Arial,sans-serif;color:var(--charco);background:var(--blanco);
+  border:0;padding:.9rem 1.2rem;min-height:44px;cursor:pointer;
+}
+button:hover{background:var(--sol)}
+button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
+
+.uvando .normal,.llego .normal{display:none}
+.uvando:not(.llego) .final{display:flex}
+.llego .fiesta{display:flex}
+
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+
+/* En horizontal: España a la izquierda, Uruguay a la derecha */
+@media (min-aspect-ratio:1/1){
+  body{grid-template:"es uy" minmax(auto,1fr) "cd cd" auto / 1fr 1fr}
+  .anio{--t:min(27cqi,27svh)}
+  .charco{min-height:0}
+}
+@media (min-aspect-ratio:1/1) and (min-height:560px){
+  .pais{grid-template-rows:1fr minmax(auto,2.6fr) 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  .rayos{animation:none}
+  .rollo span,.uvas li{transition:none}
+}
+</style>
+</head>
+<body>
+
+<section class="pais es" aria-labelledby="t-es">
+  <div class="franja">
+    <h2 id="t-es">España ya está en</h2>
+    <div class="anio" role="img" aria-label="2027">
+      <span>2</span>
+      <svg class="reloj" viewBox="0 0 200 200" aria-hidden="true">
+        <circle cx="100" cy="100" r="86" fill="#fff" stroke="#6E0A10" stroke-width="28"/>
+        <g id="marcas" stroke="#6E0A10" stroke-width="6"></g>
+        <g stroke="#6E0A10" stroke-linecap="round">
+          <line id="ah" x1="100" y1="100" x2="100" y2="62" stroke-width="13"/>
+          <line id="am" x1="100" y1="100" x2="100" y2="44" stroke-width="9"/>
+        </g>
+        <line id="as" x1="100" y1="114" x2="100" y2="40" stroke="#AA151B" stroke-width="4"/>
+        <circle cx="100" cy="100" r="8" fill="#AA151B"/>
+      </svg>
+      <span>2</span><span>7</span>
+    </div>
+    <p class="hora"><span id="h-es">--:--</span> en Madrid</p>
+  </div>
+</section>
+
+<main class="charco">
+  <h1 class="normal">Para el fin de año en Uruguay faltan</h1>
+  <div class="cuenta normal" role="timer" aria-live="off">
+    <div><b id="h">--</b><small id="lh">horas</small></div>
+    <div><b id="m">--</b><small id="lm">minutos</small></div>
+    <div><b id="s">--</b><small id="ls">segundos</small></div>
+  </div>
+  <div class="final">
+    <strong id="doce">12</strong>
+    <ul class="uvas" id="uvas" aria-label="Las doce uvas"></ul>
+  </div>
+  <div class="fiesta" role="status">
+    <p>¡Feliz 2027!</p>
+    <p>Ya es año nuevo a los dos lados del charco. En Montevideo lo despiden tirando las hojas del almanaque por la ventana.</p>
+    <button type="button" id="otra">Tirar las hojas otra vez</button>
+  </div>
+</main>
+
+<section class="pais uy" aria-labelledby="t-uy">
+  <div class="rayas" aria-hidden="true"></div>
+  <div class="franja">
+    <h2 id="t-uy">Uruguay sigue en</h2>
+    <div class="anio" id="anio-uy" role="img" aria-label="2026">
+      <span>2</span>
+      <svg class="solazo" viewBox="0 0 200 200" aria-hidden="true">
+        <g class="rayos" id="rayos" fill="#FCD116" stroke="#7B3F00" stroke-width="2.5" stroke-linejoin="round"></g>
+        <circle cx="100" cy="100" r="50" fill="#FCD116" stroke="#7B3F00" stroke-width="3.5"/>
+        <g fill="none" stroke="#7B3F00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M72 86q10-9 20-1M108 85q10-8 20 1"/>
+          <path d="M98 88q-1 14-5 19q7 5 14 0"/>
+          <path d="M82 121q18 13 36 0"/>
+        </g>
+        <circle cx="83" cy="95" r="4.5" fill="#7B3F00"/><circle cx="117" cy="95" r="4.5" fill="#7B3F00"/>
+      </svg>
+      <span>2</span><span class="rollo"><span>6</span><span>7</span></span>
+    </div>
+    <p class="hora"><span id="h-uy">--:--</span> en Montevideo</p>
+  </div>
+  <div class="rayas abajo" aria-hidden="true"></div>
+</section>
+
+<canvas id="lluvia" aria-hidden="true"></canvas>
+
+<script>
+(function(){
+  // Medianoche en Uruguay (UTC-3, sin horario de verano): las 04:00 en la España peninsular.
+  var META = Date.UTC(2027,0,1,3,0,0);
+  // Con ?prueba al final de la dirección se ven los últimos 20 segundos.
+  var desfase = /[?&]prueba/.test(location.search) ? META - 20000 - Date.now() : 0;
+  var ahora = function(){ return Date.now() + desfase; };
+  var $ = function(id){ return document.getElementById(id); };
+  var quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var NS = 'http://www.w3.org/2000/svg';
+  var dos = function(n){ return (n<10?'0':'')+n; };
+  var pon = function(el,t){ if(el.textContent!==t) el.textContent=t; };
+  function hora(zona){
+    return new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:zona});
+  }
+  var fES = hora('Europe/Madrid'), fUY = hora('America/Montevideo');
+
+  // Reloj de España
+  for(var i=0;i<12;i++){
+    var l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',100);l.setAttribute('x2',100);l.setAttribute('y1',33);l.setAttribute('y2',i%3?40:46);
+    l.setAttribute('transform','rotate('+i*30+' 100 100)');$('marcas').appendChild(l);
+  }
+  // Sol de Mayo: 16 rayos, rectos y ondulados alternos
+  for(i=0;i<16;i++){
+    var p=document.createElementNS(NS,'path');
+    p.setAttribute('d', i%2 ? 'M91 54C82 42 101 36 93 24C90 18 94 12 99 6C98 14 106 18 105 27C104 38 116 42 109 54Z'
+                            : 'M89 54L100 2L111 54Z');
+    p.setAttribute('transform','rotate('+i*22.5+' 100 100)');$('rayos').appendChild(p);
+  }
+  var uvas=[];
+  for(i=0;i<12;i++){ var u=document.createElement('li');$('uvas').appendChild(u);uvas.push(u); }
+
+  var llego=false;
+  function tic(){
+    var t=ahora(), falta=Math.ceil((META-t)/1000);
+    var d=new Date(t), es=fES.format(d);
+    pon($('h-es'),es); pon($('h-uy'),fUY.format(d));
+    var hh=+es.slice(0,2), mm=+es.slice(3,5), ss=d.getUTCSeconds();
+    $('ah').setAttribute('transform','rotate('+((hh%12)*30+mm/2)+' 100 100)');
+    $('am').setAttribute('transform','rotate('+(mm*6+ss/10)+' 100 100)');
+    $('as').setAttribute('transform','rotate('+ss*6+' 100 100)');
+
+    if(falta<=0){ if(!llego) medianoche(t-META); return; }
+    if(falta<=12){
+      document.body.classList.add('uvando');
+      pon($('doce'),String(falta));
+      uvas.forEach(function(u,n){ u.classList.toggle('comida', n>=falta); });
+      return;
+    }
+    var H=Math.floor(falta/3600), M=Math.floor(falta%3600/60), S=falta%60;
+    pon($('h'),dos(H)); pon($('m'),dos(M)); pon($('s'),dos(S));
+    pon($('lh'),H===1?'hora':'horas'); pon($('lm'),M===1?'minuto':'minutos'); pon($('ls'),S===1?'segundo':'segundos');
+  }
+
+  function medianoche(){
+    llego=true;
+    document.body.classList.add('llego');
+    pon($('t-uy'),'Uruguay también está en');
+    $('anio-uy').setAttribute('aria-label','2027');
+    document.title='¡Feliz 2027, Uruguay!';
+    lluvia();
+  }
+
+  // 365 hojas de almanaque, una por cada día de 2026
+  var c=$('lluvia'), x=c.getContext('2d'), hojas=[], cuadro=0, caras=null;
+  var MES=['ENE','FEB','MAR','ABR','MAY','JUN','JUL','AGO','SEP','OCT','NOV','DIC'];
+  function pintaCaras(){
+    caras=[];
+    for(var n=0;n<365;n++){
+      var f=new Date(Date.UTC(2026,0,1+n)), k=document.createElement('canvas'), g=k.getContext('2d');
+      k.width=84;k.height=104;
+      g.fillStyle='#fff';g.fillRect(0,0,84,104);
+      g.fillStyle=f.getUTCDay()===0?'#AA151B':'#0038A8';g.fillRect(0,0,84,26);
+      g.textAlign='center';g.textBaseline='middle';
+      g.font='800 58px Archivo, Arial';g.fillText(f.getUTCDate(),42,68);
+      g.fillStyle='#fff';g.font='700 18px Archivo, Arial';g.fillText(MES[f.getUTCMonth()],42,14);
+      caras.push(k);
+    }
+  }
+  function lluvia(){
+    if(quieto) return;
+    if(!caras) pintaCaras();
+    var dpr=Math.min(devicePixelRatio||1,2), W=innerWidth, A=innerHeight;
+    c.width=W*dpr;c.height=A*dpr;
+    var r=Math.random;
+    hojas=caras.map(function(k){
+      var z=.5+r()*.6;
+      return {k:k,x:r()*W,y:-70,z:z,v:(70+r()*90)*(.6+z*.6),t0:r()*11,a:r()*6.28,va:(r()-.5)*1.6,g:r()*6.28,vg:1.5+r()*3,b:20+r()*50};
+    });
+    var ini=performance.now(), ant=ini;
+    cancelAnimationFrame(cuadro);
+    (function paso(t){
+      var s=(t-ini)/1000, dt=Math.min((t-ant)/1000,.05), vivas=0; ant=t;
+      x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);
+      for(var n=0;n<hojas.length;n++){
+        var h=hojas[n]; if(h.y>A+80) continue; vivas++;
+        if(s<h.t0) continue;
+        h.y+=h.v*dt;h.a+=h.va*dt;h.g+=h.vg*dt;
+        var co=Math.cos(h.a)*h.z*dpr, se=Math.sin(h.a)*h.z*dpr, fl=Math.cos(h.g);
+        x.setTransform(co*fl,se*fl,-se,co,(h.x+Math.sin(h.g*.5)*h.b)*dpr,h.y*dpr);
+        if(fl>0) x.drawImage(h.k,-21,-26,42,52);
+        else { x.fillStyle='#D5DEEC'; x.fillRect(-21,-26,42,52); } // el reverso, en blanco
+      }
+      if(vivas) cuadro=requestAnimationFrame(paso); else x.clearRect(0,0,c.width,c.height);
+    })(ini);
+  }
+  $('otra').addEventListener('click',lluvia);
+  addEventListener('resize',function(){
+    var dpr=Math.min(devicePixelRatio||1,2);c.width=innerWidth*dpr;c.height=innerHeight*dpr;
+  });
+
+  tic(); setInterval(tic,100);
+})();
+</script>
+</body>
+</html>
