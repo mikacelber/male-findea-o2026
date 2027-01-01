@@ -6,7 +6,7 @@ Mitad Uruguay, mitad España: cuenta atrás para el fin de año en Uruguay
 Web: https://mikacelber.github.io/male-findea-o2026/
 
 - Todo está en `index.html`, sin instalar nada.
-- Para ver el final sin esperar, añade `?prueba` a la dirección: muestra los últimos 20 segundos.
+- Para ver el final sin esperar, añade `?prueba` a la dirección: muestra los últimos 5 segundos.
 - Tipografía: Archivo (licencia en `fuentes/`).
 - El álbum mes a mes está cifrado en `album/` y se abre, con una palabra, al terminar la cuenta atrás.
 
