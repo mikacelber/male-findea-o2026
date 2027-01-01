@@ -31,17 +31,22 @@ body{
   font-family:Archivo,"Arial Black",Arial,sans-serif;
   background:var(--charco);color:var(--blanco);
   min-height:100vh;min-height:100svh;
-  display:grid;grid-template:"es" minmax(auto,1fr) "cd" auto "uy" minmax(auto,1fr) / 1fr;
+  display:flex;flex-direction:column;
   overflow-x:hidden;-webkit-text-size-adjust:100%;
 }
 
 /* Las dos mitades: cada una es su bandera */
-.pais{display:grid;grid-template-rows:minmax(1.5rem,1fr) auto minmax(1.5rem,1fr);min-width:0;container-type:inline-size}
-.es{grid-area:es;background:var(--rojo)}
-.uy{grid-area:uy;background:var(--blanco)}
+.orillas{flex:1;position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:23rem;overflow:hidden}
+.pais{display:grid;grid-template-rows:.5fr 2fr 1fr;min-width:0;container-type:inline-size}
+.es{background:var(--rojo)}
+.uy{background:var(--blanco)}
+.pareja{
+  position:absolute;left:0;bottom:0;width:100%;height:calc(86% - clamp(7.3rem,16.5svh,9rem));
+  object-fit:contain;object-position:50% 100%;z-index:2;pointer-events:none;
+}
 .franja{
-  grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:center;
-  gap:clamp(.5rem,1.8svh,1.2rem);padding:clamp(.7rem,2svh,1.5rem) 1rem;text-align:center;
+  grid-row:2;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+  gap:clamp(.45rem,1.5svh,1.2rem);padding:clamp(.6rem,1.8svh,1.5rem) .5rem;text-align:center;
 }
 .es .franja{background:var(--gualda);color:var(--granate)}
 .uy .franja{background:var(--blanco);color:var(--azul)}
@@ -49,11 +54,11 @@ body{
 .rayas{background:linear-gradient(var(--blanco) 25%,var(--azul) 0 50%,var(--blanco) 0 75%,var(--azul) 0)}
 .rayas.abajo{grid-row:3;background:linear-gradient(var(--azul) 25%,var(--blanco) 0 50%,var(--azul) 0 75%,var(--blanco) 0)}
 
-h2{font-size:clamp(1.05rem,2.6svh,1.7rem);font-weight:650;font-stretch:100%;line-height:1.1}
+h2{font-size:clamp(1rem,2.3svh,1.7rem);font-weight:650;font-stretch:100%;line-height:1.1}
 .hora{font-size:clamp(.95rem,2.1svh,1.3rem);font-weight:500;line-height:1.2;font-variant-numeric:tabular-nums}
 
 .anio{
-  --t:min(27cqi,17svh);
+  --t:min(30cqi,17svh);
   font-size:var(--t);font-weight:900;font-stretch:115%;line-height:.76;
   display:flex;align-items:center;justify-content:center;letter-spacing:-.02em;
 }
@@ -68,7 +73,7 @@ h2{font-size:clamp(1.05rem,2.6svh,1.7rem);font-weight:650;font-stretch:100%;line
 
 /* El charco, entre las dos orillas */
 .charco{
-  grid-area:cd;background:var(--charco);text-align:center;
+  position:relative;z-index:2;background:var(--charco);text-align:center;
   padding:clamp(.8rem,2.4svh,2.2rem) 1rem clamp(.8rem,2.2svh,2rem);
   display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(.6rem,1.8svh,1.2rem);
   min-height:clamp(9.5rem,27svh,17rem);
@@ -99,16 +104,18 @@ button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
 .uvando:not(.llego) .final{display:flex}
 .llego .fiesta{display:flex}
 
-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
-/* En horizontal: España a la izquierda, Uruguay a la derecha */
+/* En horizontal: la pareja en el centro y los años a los lados */
 @media (min-aspect-ratio:1/1){
-  body{grid-template:"es uy" minmax(auto,1fr) "cd cd" auto / 1fr 1fr}
-  .anio{--t:min(27cqi,27svh)}
+  .orillas{min-height:13rem}
+  .pais{grid-template-rows:1fr 2.6fr 1fr}
+  .franja{justify-content:center}
+  .es .franja{padding-right:calc(21vw + .5rem)}
+  .uy .franja{padding-left:calc(21vw + .5rem)}
+  .anio{--t:min(17cqi,25svh)}
+  .pareja{left:28vw;width:44vw;height:94%}
   .charco{min-height:0}
-}
-@media (min-aspect-ratio:1/1) and (min-height:560px){
-  .pais{grid-template-rows:1fr minmax(auto,2.6fr) 1fr}
 }
 @media (prefers-reduced-motion:reduce){
   .rayos{animation:none}
@@ -118,6 +125,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 </head>
 <body>
 
+<div class="orillas">
 <section class="pais es" aria-labelledby="t-es">
   <div class="franja">
     <h2 id="t-es">España ya está en</h2>
@@ -138,24 +146,6 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
     <p class="hora"><span id="h-es">--:--</span> en Madrid</p>
   </div>
 </section>
-
-<main class="charco">
-  <h1 class="normal">Para el fin de año en Uruguay faltan</h1>
-  <div class="cuenta normal" role="timer" aria-live="off">
-    <div><b id="h">--</b><small id="lh">horas</small></div>
-    <div><b id="m">--</b><small id="lm">minutos</small></div>
-    <div><b id="s">--</b><small id="ls">segundos</small></div>
-  </div>
-  <div class="final">
-    <strong id="doce">12</strong>
-    <ul class="uvas" id="uvas" aria-label="Las doce uvas"></ul>
-  </div>
-  <div class="fiesta" role="status">
-    <p>¡Feliz 2027!</p>
-    <p>Ya es año nuevo a los dos lados del charco. En Montevideo lo despiden tirando las hojas del almanaque por la ventana.</p>
-    <button type="button" id="otra">Tirar las hojas otra vez</button>
-  </div>
-</main>
 
 <section class="pais uy" aria-labelledby="t-uy">
   <div class="rayas" aria-hidden="true"></div>
@@ -179,6 +169,27 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
   </div>
   <div class="rayas abajo" aria-hidden="true"></div>
 </section>
+
+<img class="pareja" src="pareja.webp" width="1100" height="941" alt="Una pareja sonriendo, con España a un lado y Uruguay al otro">
+</div>
+
+<main class="charco">
+  <h1 class="normal">Para el fin de año en Uruguay faltan</h1>
+  <div class="cuenta normal" role="timer" aria-live="off">
+    <div><b id="h">--</b><small id="lh">horas</small></div>
+    <div><b id="m">--</b><small id="lm">minutos</small></div>
+    <div><b id="s">--</b><small id="ls">segundos</small></div>
+  </div>
+  <div class="final">
+    <strong id="doce">12</strong>
+    <ul class="uvas" id="uvas" aria-label="Las doce uvas"></ul>
+  </div>
+  <div class="fiesta" role="status">
+    <p>¡Feliz 2027!</p>
+    <p>Ya es año nuevo a los dos lados del charco. En Montevideo lo despiden tirando las hojas del almanaque por la ventana.</p>
+    <button type="button" id="otra">Tirar las hojas otra vez</button>
+  </div>
+</main>
 
 <canvas id="lluvia" aria-hidden="true"></canvas>
 
@@ -240,7 +251,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
   function medianoche(){
     llego=true;
     document.body.classList.add('llego');
-    pon($('t-uy'),'Uruguay también está en');
+    pon($('t-uy'),'Uruguay ya está en');
     $('anio-uy').setAttribute('aria-label','2027');
     document.title='¡Feliz 2027, Uruguay!';
     lluvia();
