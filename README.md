@@ -7,7 +7,7 @@ Web: https://mikacelber.github.io/male-findea-o2026/
 
 - Todo está en `index.html`, sin instalar nada.
 - Para ver el final sin esperar, añade `?prueba` a la dirección: muestra los últimos 5 segundos.
-- Tipografía: Archivo (licencia en `fuentes/`).
+- Tipografías: Archivo, Alegreya y Almendra (licencias en `fuentes/`).
 - El álbum mes a mes está cifrado en `album/` y se abre, con una palabra, al terminar la cuenta atrás.
 
 ## Fotos de las ciudades
