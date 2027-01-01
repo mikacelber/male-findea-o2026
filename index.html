@@ -41,10 +41,9 @@ body{
 .uy{grid-column:1}.es{grid-column:2}
 .bandera{
   grid-row:1;height:clamp(3.4rem,8.4svh,4.6rem);display:flex;align-items:center;justify-content:center;gap:.55em;
-  font-size:clamp(1.05rem,2.5svh,1.5rem);line-height:1;
+  font-size:clamp(1.2rem,2.9svh,1.7rem);line-height:1;
 }
 .bandera h2{font-size:inherit;font-weight:750}
-.bandera p{font-weight:500;font-variant-numeric:tabular-nums}
 .bandera.es{background:linear-gradient(var(--rojo) 24%,var(--gualda) 0 76%,var(--rojo) 0);color:var(--granate)}
 .bandera.uy{color:var(--azul);background:linear-gradient(var(--azul) 8%,var(--blanco) 0 16%,var(--azul) 0 24%,var(--blanco) 0 76%,var(--azul) 0 84%,var(--blanco) 0 92%,var(--azul) 0)}
 .tela{grid-row:4}
@@ -132,16 +131,15 @@ button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
   background-image:radial-gradient(circle at 50% .65rem,#DCE4EE .26rem,transparent .28rem);background-size:1.6rem 100%;background-position:50% 0;
 }
 .mes:nth-of-type(even) h3{background-color:var(--rojo)}
+.mes h3 small{display:block;font-size:1.15rem;font-weight:550;line-height:1.2;margin-top:.5rem}
 .mes .texto{padding:1.25rem 1.25rem 1.6rem;font-size:1.12rem;line-height:1.6;font-weight:420;max-width:60ch}
 .mes .texto p+p{margin-top:.8em}
 .fotos{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:4px 4px 0}
-.fotos img{width:100%;height:100%;display:block;object-fit:cover;grid-column:span 3;aspect-ratio:4/5}
-.fotos img:first-child:nth-last-child(odd){grid-column:span 6;aspect-ratio:auto;max-height:85svh}
+.fotos button{grid-column:span 3;padding:0;background:none;min-height:0;aspect-ratio:3/4;cursor:zoom-in}
+.fotos button:first-child:nth-last-child(odd),.fotos button[aria-expanded=true]{grid-column:span 6;aspect-ratio:auto}
+.fotos button[aria-expanded=true]{cursor:zoom-out}
+.fotos img{width:100%;height:100%;display:block;object-fit:cover}
 .despedida{padding:2rem 1.25rem 4rem;text-align:center;font-size:1.15rem;line-height:1.6;max-width:40ch;margin:auto}
-
-footer{padding:1rem 1rem 1.4rem;text-align:center;font-size:.8rem;line-height:1.5;color:#C9D6E6}
-footer a{color:inherit}
-footer a:focus-visible{outline:2px solid var(--sol);outline-offset:2px}
 
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
@@ -161,8 +159,8 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 
 <div class="pantalla">
 <div class="orillas">
-  <header class="bandera uy"><h2>Uruguay</h2><p id="h-uy">--:--</p></header>
-  <header class="bandera es"><h2>España</h2><p id="h-es">--:--</p></header>
+  <header class="bandera uy"><h2>Uruguay</h2></header>
+  <header class="bandera es"><h2>España</h2></header>
   <figure class="foto uno uy"><img src="fotos/montevideo.webp" alt="El Palacio Salvo, en la Plaza Independencia" style="object-position:50% 20%"><figcaption>Montevideo</figcaption></figure>
   <figure class="foto uno es"><img src="fotos/pamplona.webp" alt="La fachada del Ayuntamiento" style="object-position:50% 32%"><figcaption>Pamplona</figcaption></figure>
   <figure class="foto dos uy"><img src="fotos/puntadeleste.webp" alt="Los dedos de La Mano saliendo de la arena" style="object-position:0% 32%"><figcaption>Punta del Este</figcaption></figure>
@@ -208,8 +206,6 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
 </main>
 </div>
 
-<footer>Fotos de las ciudades, recortadas y reescaladas: <a href="https://commons.wikimedia.org/wiki/File:1_Palacio_Salvo.jpg">Montevideo</a>, de PLBechly (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Thehandofpuntadeleste.jpg">Punta del Este</a>, de Coolcaesar (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Pamplona,_Pamplona_(ES)_-_panoramio.jpg">Pamplona</a>, de Michael Newman (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>); <a href="https://commons.wikimedia.org/wiki/File:Sagrada_Fam%C3%ADlia,_Barcelona.jpg">Barcelona</a>, de Julian Lupyan (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>).</footer>
-
 <dialog class="album" id="album" aria-labelledby="t-album">
   <div class="cerrar"><button type="button" id="cerrar">Cerrar</button></div>
   <div class="portada"><h2 id="t-album"></h2><p id="intro"></p></div>
@@ -232,10 +228,6 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
   var NS = 'http://www.w3.org/2000/svg';
   var dos = function(n){ return (n<10?'0':'')+n; };
   var pon = function(el,t){ if(el.textContent!==t) el.textContent=t; };
-  function hora(zona){
-    return new Intl.DateTimeFormat('es-ES',{hour:'2-digit',minute:'2-digit',hourCycle:'h23',timeZone:zona});
-  }
-  var fES = hora('Europe/Madrid'), fUY = hora('America/Montevideo');
 
   // Sol de Mayo: 16 rayos, rectos y ondulados alternos
   for(var i=0;i<16;i++){
@@ -250,9 +242,6 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
   var llego=false;
   function tic(){
     var t=ahora(), falta=Math.ceil((META-t)/1000);
-    var d=new Date(t);
-    pon($('h-es'),fES.format(d)); pon($('h-uy'),fUY.format(d));
-
     if(falta<=0){ if(!llego) medianoche(t-META); return; }
     if(falta<=12){
       document.body.classList.add('uvando');
@@ -328,9 +317,12 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
       if(!$('meses').firstChild){
         pon($('t-album'),H.titulo||'Nuestro 2026'); pon($('intro'),H.intro||''); pon($('despedida'),H.final||'');
         H.meses.forEach(function(m){
-          var a=nodo('article','mes'); a.appendChild(nodo('h3','',m.mes));
+          var a=nodo('article','mes'); var h=nodo('h3','',m.mes); if(m.titulo) h.appendChild(nodo('small','',m.titulo)); a.appendChild(h);
           var g=nodo('div','fotos');
-          (m.fotos||[]).forEach(function(f){ var i=new Image(); i.loading='lazy';i.decoding='async';if(f.w){i.width=f.w;i.height=f.h;} i.alt=f.alt||'';i.src=f.src; g.appendChild(i); });
+          (m.fotos||[]).forEach(function(f){ var i=new Image(); i.loading='lazy';i.decoding='async';if(f.w){i.width=f.w;i.height=f.h;} i.alt=f.alt||'';i.src=f.src;
+            var b=nodo('button'); b.type='button'; b.setAttribute('aria-expanded','false'); b.appendChild(i); g.appendChild(b);
+            b.addEventListener('click',function(){ b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true')); });
+          });
           if(g.firstChild) a.appendChild(g);
           var t=nodo('div','texto'); (m.texto||[]).forEach(function(p){ t.appendChild(nodo('p','',p)); }); a.appendChild(t);
           $('meses').appendChild(a);
