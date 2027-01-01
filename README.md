@@ -9,4 +9,12 @@ Web: https://mikacelber.github.io/male-findea-o2026/
 - Para ver el final sin esperar, añade `?prueba` a la dirección: muestra los últimos 20 segundos.
 - Tipografía: Archivo (licencia en `fuentes/`).
 - El álbum mes a mes sale de `historia.js` y se abre al terminar la cuenta atrás. Sin meses, el botón no aparece.
-- Fotos de las ciudades: Wikimedia Commons; autores y licencias al pie de la web.
+
+## Fotos de las ciudades
+
+De Wikimedia Commons, recortadas y reescaladas:
+
+- [Montevideo](https://commons.wikimedia.org/wiki/File:1_Palacio_Salvo.jpg), de PLBechly ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/))
+- [Punta del Este](https://commons.wikimedia.org/wiki/File:Thehandofpuntadeleste.jpg), de Coolcaesar ([CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/))
+- [Pamplona](https://commons.wikimedia.org/wiki/File:Ayuntamiento_de_Pamplona,_Pamplona_(ES)_-_panoramio.jpg), de Michael Newman ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/))
+- [Barcelona](https://commons.wikimedia.org/wiki/File:Sagrada_Fam%C3%ADlia,_Barcelona.jpg), de Julian Lupyan ([CC0](https://creativecommons.org/publicdomain/zero/1.0/))
