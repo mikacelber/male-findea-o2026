@@ -110,10 +110,8 @@ button{
   font:600 1rem/1 Archivo,Arial,sans-serif;color:var(--charco);background:var(--blanco);
   border:0;padding:.9rem 1.2rem;min-height:44px;cursor:pointer;
 }
-.botones{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
-#abrir{background:var(--sol)}
+#abrir{background:var(--sol);font-size:1.15rem;padding:1rem 1.6rem}
 #abrir:hover{background:var(--blanco)}
-#abrir:not([hidden])+#otra{background:none;color:var(--blanco);box-shadow:inset 0 0 0 2px currentColor}
 button:hover{background:var(--sol)}
 button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
 
@@ -121,46 +119,112 @@ button:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
 .uvando:not(.llego) .final{display:flex}
 .llego .fiesta{display:flex}
 
-/* El álbum: una hoja de almanaque por mes */
+/* El cuento */
+@font-face{font-family:Almendra;src:url(fuentes/almendra.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Alegreya;src:url(fuentes/alegreya.woff2) format("woff2");font-weight:400 900;font-display:swap}
+@font-face{font-family:Alegreya;src:url(fuentes/alegreya-cursiva.woff2) format("woff2");font-weight:400 900;font-style:italic;font-display:swap}
 .album{
-  border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;max-height:none;
-  background:#DCE4EE;color:var(--charco);overflow-y:auto;overscroll-behavior:contain;
+  --papel:#FBF1DC; --tinta:#1D2B45; --oro:#D9A520;
+  border:0;padding:0;margin:0;width:100%;max-width:none;height:100%;height:100dvh;max-height:none;overflow:hidden;
+  background:#04213F radial-gradient(circle at 50% 42%,#15456F 0,#04213F 72%);color:var(--tinta);
+  font-family:Alegreya,Georgia,serif;
 }
+.album[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
 .album::backdrop{background:var(--charco)}
-.cerrar{position:sticky;top:0;z-index:2;display:flex;justify-content:flex-end;padding:.4rem .75rem;background:#DCE4EE}
-.cerrar button{background:var(--charco);color:var(--blanco)}
-.portada{padding:2rem 1.25rem 2.5rem;text-align:center}
-.portada h2{font-size:clamp(2.6rem,12vw,6rem);font-weight:900;font-stretch:105%;line-height:.95;letter-spacing:-.02em;text-wrap:balance}
-.portada p{margin:1rem auto 0;max-width:36ch;font-size:1.1rem;line-height:1.5}
-.candado{display:flex;flex-direction:column;align-items:stretch;gap:.8rem;width:min(22rem,calc(100% - 2.5rem));margin:0 auto;text-align:center;font-size:1.1rem;line-height:1.4}
-.candado[hidden]{display:none}
-.candado input{font:600 1.4rem/1.2 Archivo,Arial,sans-serif;text-align:center;color:var(--charco);background:#fff;border:2px solid var(--charco);border-radius:0;padding:.7rem;min-width:0}
-.candado input:focus-visible{outline:3px solid var(--azul);outline-offset:2px}
-.candado button{background:var(--azul);color:#fff}
-.candado button:hover{background:var(--charco)}
-.candado p{min-height:1.5em;color:var(--rojo);font-weight:600}
-.fotos button{background:#E8EDF4}
-.mes{background:#fff;max-width:46rem;margin:0 auto 1.6rem;width:calc(100% - 1.5rem)}
-.mes h3{
-  background:var(--azul);color:#fff;font-size:clamp(2rem,9vw,3.6rem);font-weight:850;font-stretch:100%;line-height:1;
-  padding:1.5rem 1.25rem .9rem;
-  background-image:radial-gradient(circle at 50% .65rem,#DCE4EE .26rem,transparent .28rem);background-size:1.6rem 100%;background-position:50% 0;
+.cerrar{display:flex;justify-content:flex-end;padding:max(.35rem,env(safe-area-inset-top)) .6rem .35rem}
+.album button{font-family:Alegreya,Georgia,serif;font-size:1.1rem;font-weight:600}
+.cerrar button,.pasar button{background:none;color:#FBF1DC;padding:.5rem .8rem}
+@media (hover:hover){.cerrar button:hover,.pasar button:hover{background:rgba(251,241,220,.14)}}
+.cerrar button:focus-visible,.pasar button:focus-visible{outline:2px solid #FFE08A;outline-offset:-2px}
+.escena{position:relative;min-height:0;margin:0 .6rem;perspective:2200px;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.pasar{display:flex;align-items:center;justify-content:space-between;padding:.3rem .6rem max(.45rem,env(safe-area-inset-bottom));color:#FBF1DC;min-height:3.3rem}
+.pasar p{font-style:italic;font-size:1.05rem;text-align:center}
+.pasar button[disabled]{visibility:hidden}
+.cerrado .pasar>*{visibility:hidden}
+
+.escena *{touch-action:pan-y}
+
+/* La tapa, que pide la palabra */
+.tapa{
+  position:absolute;inset:0;margin:auto;max-width:30rem;max-height:44rem;z-index:20;transform-origin:0 50%;
+  background:#AA151B linear-gradient(90deg,#7F0D12 0,#7F0D12 1.1rem,#C22A2F 1.2rem,#AA151B 1.9rem);border-radius:4px 12px 12px 4px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45);color:#FBE7B0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1.1rem;padding:2.2rem 1.9rem 2.2rem 2.9rem;text-align:center;
 }
-.mes:nth-of-type(even) h3{background-color:var(--rojo)}
-.mes.sobrio h3{background-color:var(--charco)}
-.mes h3 small{display:block;font-size:1.15rem;font-weight:550;line-height:1.2;margin-top:.5rem}
-.mes .texto{padding:1.25rem 1.25rem 1.6rem;font-size:1.12rem;line-height:1.6;font-weight:420;max-width:60ch}
-.mes .texto p+p{margin-top:.8em}
-.fotos{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;padding:4px 4px 0}
-.fotos button{grid-column:span 3;padding:0;min-height:0;aspect-ratio:3/4;cursor:zoom-in}
-.fotos button.ancha,.fotos button:first-child:nth-last-child(odd),.fotos button[aria-expanded=true]{grid-column:span 6;aspect-ratio:auto}
-.fotos button[aria-expanded=true]{cursor:zoom-out}
-.fotos video{width:100%;height:100%;display:block;object-fit:cover}
-.fotos img{width:100%;height:100%;display:block;object-fit:cover}
-.despedida{padding:2.2rem 1.25rem 5rem;text-align:center;font-size:1.2rem;line-height:1.55;max-width:34rem;margin:auto;text-wrap:balance}
-.despedida[hidden]{display:none}
-.despedida strong{display:block;font-size:clamp(2.7rem,13.5vw,5rem);font-weight:900;font-stretch:100%;line-height:1;letter-spacing:-.02em;color:var(--rojo);margin:1.8rem 0 1.2rem}
-.despedida span{font-size:1.5rem;font-weight:700}
+.tapa[hidden]{display:none}
+.tapa::before{content:"";position:absolute;inset:1rem 1rem 1rem 2rem;border:2px solid var(--oro);outline:1px solid var(--oro);outline-offset:4px;border-radius:3px;pointer-events:none}
+.tapa svg{width:5.4rem;height:5.4rem;overflow:visible}
+.tapa h2{font-family:Almendra,Georgia,serif;font-weight:700;font-size:clamp(2.7rem,12.5vw,4rem);line-height:.95;color:#FFE08A}
+.tapa label{font-size:1.15rem;line-height:1.35;font-style:italic;max-width:15rem}
+.tapa input{width:100%;max-width:15rem;font:600 1.4rem/1.2 Alegreya,Georgia,serif;text-align:center;color:var(--tinta);background:var(--papel);border:2px solid var(--oro);border-radius:3px;padding:.6rem;position:relative}
+.tapa input:focus-visible{outline:3px solid #FFE08A;outline-offset:2px}
+.tapa button{background:#FFE08A;color:#5B0A0E;border-radius:3px;padding:.8rem 1.6rem;position:relative}
+.tapa button:hover{background:#fff}
+#aviso{min-height:1.4em;font-size:1.05rem;color:#fff}
+
+/* Las páginas */
+.libro{position:absolute;inset:0;margin:auto;max-width:34rem;max-height:52rem;transform-style:preserve-3d}
+.libro[hidden]{display:none}
+.pagina{
+  position:absolute;inset:0;visibility:hidden;background:var(--papel);border-radius:3px 8px 8px 3px;overflow:hidden;
+  transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;will-change:transform;
+  padding:1.35rem 1.3rem 1.95rem;display:flex;flex-direction:column;
+}
+.pagina::before{content:"";position:absolute;inset:.55rem;border:1.5px solid var(--tono);outline:1px solid var(--tono);outline-offset:-5px;border-radius:3px;opacity:.75;pointer-events:none}
+.pagina::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(70,40,10,.26) 0,rgba(70,40,10,.07) 4%,transparent 11%)}
+.pagina.ver{visibility:visible}
+.guarda{display:none}
+.num{position:absolute;left:0;right:0;bottom:.72rem;text-align:center;font-size:.92rem;line-height:1;color:var(--tono)}
+.num span{background:var(--papel);padding:0 .6rem}
+.titulo{text-align:center;padding:.1rem 0 .6rem}
+.titulo p{font-style:italic;font-size:clamp(1rem,2.3svh,1.25rem);line-height:1.15;color:var(--tono)}
+.titulo h3{font-family:Almendra,Georgia,serif;font-weight:700;font-size:clamp(2.1rem,5.6svh,3.2rem);line-height:1;color:var(--tinta)}
+
+/* Láminas: fotos fijas, no se tocan ni cambian de sitio */
+.lamina{flex:1;min-height:0;container-type:size;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);place-items:center;pointer-events:none}
+.lamina>div{display:grid;gap:7px;width:100%;height:100%}
+.lamina img,.lamina video{display:block;width:100%;height:100%;min-width:0;min-height:0;object-fit:cover;background:#EADDBF;border:4px solid #fff;box-shadow:0 0 0 1px rgba(29,43,69,.28),0 2px 6px rgba(70,40,10,.22)}
+.l-dos{grid-template:minmax(0,1fr) minmax(0,1fr)/minmax(0,1fr)}
+.l-pasaporte{grid-template:auto minmax(0,1fr) minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)}
+.lamina .l-pasaporte>:first-child{grid-column:1/3;width:min(100%,82cqh);height:auto;aspect-ratio:2.2;justify-self:center}
+.l-tira{grid-template:auto minmax(0,1fr) minmax(0,1fr)/minmax(0,1.08fr) minmax(0,1fr)}
+.l-tira>:first-child{grid-column:1/3;height:auto;aspect-ratio:2;max-height:42cqh}
+.l-tira>:nth-child(2){grid-row:2/4}
+.l-cuatro{grid-template:minmax(0,1fr) minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)}
+.lamina>.l-video{width:min(100cqw,100cqh);height:min(98.5cqw,98.5cqh);grid-template:minmax(0,1fr) minmax(0,1fr)/56fr 44fr}
+.l-video>:first-child{grid-row:1/3}
+
+/* El texto del cuento */
+.relato{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;padding:.3rem .15rem;overflow-y:auto;font-size:21px;line-height:1.42;font-weight:450}
+.relato>div{margin:auto 0}
+.relato p+p{margin-top:.55em}
+.relato .letra::first-letter{font-family:Almendra,Georgia,serif;font-weight:700;font-size:3.25em;line-height:.76;float:left;padding:.05em .09em 0 0;color:var(--tono)}
+.adorno{display:block;width:4.6em;height:2.5em;margin:.9em auto 0;color:var(--tono);overflow:visible}
+.sinadorno{line-height:1.34}.sinadorno .adorno{display:none}.sinadorno p+p{margin-top:.45em}
+
+/* Portada y final */
+.centro{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:1rem;padding:0 .6rem}
+.centro .erase{font-style:italic;font-size:1.6rem}
+.centro h3{font-family:Almendra,Georgia,serif;font-weight:700;font-size:clamp(3rem,14.5vw,4.6rem);line-height:.9;color:var(--rojo)}
+.centro h3 span{display:block}.centro h3 span:first-child{color:var(--azul)}.centro h3 i{display:block;font-style:normal;font-size:.5em;line-height:1.1;color:#B27C00}
+.centro .ded{font-size:1.25rem;line-height:1.4;max-width:17rem}
+.centro .pista{font-style:italic;color:#6B5A3A;font-size:1.08rem}
+.centro img{width:min(74%,17rem);height:auto;pointer-events:none}
+.centro .ahora{font-size:1.5rem;line-height:1.4}
+.centro .amor{font-family:Almendra,Georgia,serif;font-weight:700;font-size:clamp(3rem,14vw,4.6rem);line-height:.98;color:var(--rojo)}
+.centro .firma{font-size:1.7rem;font-weight:600}
+.centro svg{width:4.6rem;height:4.6rem;overflow:visible}
+
+/* Con sitio de sobra, libro abierto a doble página */
+@media (min-width:820px) and (min-aspect-ratio:11/10) and (min-height:560px){
+  .libro{max-width:68rem;max-height:44rem}
+  .pagina{width:50%;padding:1.9rem 2rem 2.4rem}
+  .pagina.der{left:50%;right:0;transform-origin:0 50%}
+  .pagina.izq{right:auto;left:0;transform-origin:100% 50%;border-radius:8px 3px 3px 8px}
+  .pagina.izq::after{background:linear-gradient(270deg,rgba(70,40,10,.26) 0,rgba(70,40,10,.07) 4%,transparent 11%)}
+  .guarda{display:flex;background:#0038A8;--tono:#FCD116}
+  .centro h3,.centro .amor{font-size:4.2rem}
+}
 
 canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
@@ -190,7 +254,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
   <div class="tela es"></div>
   <div class="anio" id="anio" role="img" aria-label="2026">
     <span>2</span>
-    <svg class="solazo" viewBox="0 0 200 200" aria-hidden="true">
+    <svg class="solazo" viewBox="0 0 200 200" aria-hidden="true"><g id="sol">
         <g class="rayos" id="rayos" fill="#FCD116" stroke="#7B3F00" stroke-width="2.5" stroke-linejoin="round"></g>
         <circle cx="100" cy="100" r="50" fill="#FCD116" stroke="#7B3F00" stroke-width="3.5"/>
         <g fill="none" stroke="#7B3F00" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
@@ -198,7 +262,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
           <path d="M98 88q-1 14-5 19q7 5 14 0"/>
           <path d="M82 121q18 13 36 0"/>
         </g>
-        <circle cx="83" cy="95" r="4.5" fill="#7B3F00"/><circle cx="117" cy="95" r="4.5" fill="#7B3F00"/>
+        <circle cx="83" cy="95" r="4.5" fill="#7B3F00"/><circle cx="117" cy="95" r="4.5" fill="#7B3F00"/></g>
       </svg>
     <span>2</span><span class="rollo"><span>6</span><span>7</span></span>
   </div>
@@ -220,25 +284,25 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
   <div class="fiesta" role="status">
     <p>¡Feliz 2027!</p>
     <p>Ya es año nuevo a los dos lados del charco. En Montevideo lo despiden tirando las hojas del almanaque por la ventana.</p>
-    <div class="botones">
-      <button type="button" id="abrir" hidden>Abrir nuestro 2026</button>
-      <button type="button" id="otra">Tirar las hojas otra vez</button>
-    </div>
+    <button type="button" id="abrir" hidden>Abrir nuestro 2026</button>
   </div>
 </main>
 </div>
 
-<dialog class="album" id="album" aria-labelledby="t-album">
+<dialog class="album cerrado" id="album" aria-labelledby="t-album">
   <div class="cerrar"><button type="button" id="cerrar">Cerrar</button></div>
-  <div class="portada"><h2 id="t-album">Nuestro 2026</h2><p id="intro" hidden></p></div>
-  <form class="candado" id="candado">
-    <label for="palabra">Escribe la palabra que solo sabemos nosotros</label>
-    <input id="palabra" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required aria-describedby="aviso">
-    <button type="submit" id="entrar">Entrar</button>
-    <p id="aviso" role="status"></p>
-  </form>
-  <div id="meses"></div>
-  <div class="despedida" id="despedida" hidden></div>
+  <div class="escena" id="escena">
+    <div class="libro" id="libro" hidden></div>
+    <form class="tapa" id="candado">
+      <svg viewBox="0 0 200 200" aria-hidden="true"><use href="#sol"/></svg>
+      <h2 id="t-album">Nuestro 2026</h2>
+      <label for="palabra">Escribe la palabra que solo sabemos nosotros</label>
+      <input id="palabra" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required aria-describedby="aviso">
+      <button type="submit" id="entrar">Abrir el cuento</button>
+      <p id="aviso" role="status"></p>
+    </form>
+  </div>
+  <div class="pasar"><button type="button" id="atras">Anterior</button><p id="donde" aria-live="polite"></p><button type="button" id="sigue">Siguiente</button></div>
 </dialog>
 
 <canvas id="lluvia" aria-hidden="true"></canvas>
@@ -333,11 +397,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
       if(vivas) cuadro=requestAnimationFrame(paso); else x.clearRect(0,0,c.width,c.height);
     })(ini);
   }
-  $('otra').addEventListener('click',lluvia);
-  if(quieto) $('otra').hidden=true;
 
   // El álbum va cifrado (AES-GCM) y solo se abre con la palabra; aquí no está escrita
-  var cod=new TextEncoder(), clave=null, sal=null;
+  var cod=new TextEncoder(), clave=null, sal=null, cuento=null;
   function nodo(tag,clase,texto){ var e=document.createElement(tag); if(clase)e.className=clase; if(texto)e.textContent=texto; return e; }
   function trae(u){ return fetch(u,{cache:'no-cache'}).then(function(r){ if(!r.ok) throw new Error('red'); return r; }); }
   function abre(u){ return trae(u).then(function(r){ return r.arrayBuffer(); }).then(function(b){
@@ -351,13 +413,13 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
   $('abrir').addEventListener('click',function(){
     cancelAnimationFrame(cuadro); x.setTransform(1,0,0,1,0,0); x.clearRect(0,0,c.width,c.height);
     document.documentElement.style.overflow='hidden';
-    $('album').showModal(); $('album').scrollTop=0;
-    if(!$('candado').hidden) $('palabra').focus();
+    $('album').showModal();
+    if(cuento) cuento.coloca(); else $('palabra').focus();
   });
   $('cerrar').addEventListener('click',function(){ $('album').close(); });
   $('album').addEventListener('close',function(){
     document.documentElement.style.overflow='';
-    document.querySelectorAll('.fotos video').forEach(function(v){ v.pause(); });
+    document.querySelectorAll('.lamina video').forEach(function(v){ v.pause(); });
   });
 
   $('candado').addEventListener('submit',function(e){
@@ -370,44 +432,156 @@ canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index
     }).then(function(k){ clave=k; return abre('album/historia.bin'); })
       .then(function(b){ muestra(JSON.parse(new TextDecoder().decode(b))); })
       .catch(function(err){
+        if(cuento) return;
         pon($('aviso'), err && (err.message==='red'||err.name==='TypeError') ? 'No hay conexión. Inténtalo otra vez.' : 'Esa no es. Prueba con otra.');
         $('palabra').select();
       }).then(function(){ $('entrar').disabled=false; });
   });
 
+  // Viñetas al final de cada capítulo
+  var DIBUJO={
+    barco:'<path d="M50 4v34M50 7c16 6 24 16 26 27H50zM46 12c-10 5-16 12-18 22h18z"/><path d="M22 42h58c-4 9-10 13-18 13H40c-9 0-15-5-18-13z"/><path d="M4 62q12-8 23 0t23 0 23 0 23 0"/>',
+    ventana:'<path d="M30 60V22a20 18 0 0 1 40 0v38zM24 60h52M50 4v56M30 34h40"/><path d="M61 13l1.6 3.6 3.9.4-2.9 2.6.9 3.9-3.5-2-3.4 2 .8-3.9-2.9-2.6 3.9-.4z" fill="currentColor"/>',
+    avion:'<path d="M96 6L56 34l6 22 10-16zM96 6L40 28l16 6M96 6L72 40l14 8z"/><path d="M50 50q-12 10-24 5T2 58" stroke-dasharray="4 5"/>',
+    panuelo:'<path d="M14 10q36 20 72 0L54 36h-8z" fill="currentColor" fill-opacity=".25"/><path d="M44 36q6-5 12 0l-2 8h-8zM47 44L36 62l12-7 2-9 3 9 12 7-12-18"/>',
+    pizza:'<path d="M20 14q30-16 60 0L50 62z"/><path d="M24 20q26-13 52 0"/><circle cx="43" cy="28" r="4.5" fill="currentColor"/><circle cx="58" cy="30" r="4.5" fill="currentColor"/><circle cx="50" cy="43" r="4" fill="currentColor"/>',
+    medalla:'<path d="M34 2l12 26M66 2L54 28M42 2l8 17 8-17"/><circle cx="50" cy="44" r="17"/><path d="M50 33l3.3 7 7.6.9-5.6 5.2 1.5 7.5L50 50l-6.8 3.6 1.5-7.5-5.6-5.2 7.6-.9z" fill="currentColor"/>',
+    estrella:'<path d="M66 8l5.6 13 14 1.3-10.6 9.3 3.2 13.8L66 38l-12.200 7.400 3.200-13.800L46.400 22.300l14-1.300z" fill="currentColor"/><path d="M46 36Q28 48 6 58M44 26Q26 34 8 40M52 46q-8 9-20 15"/>'
+  };
+  var TONO={azul:'#0038A8',rojo:'#AA151B',gris:'#4A5568'};
+  function dibujo(n){ var g=document.createElementNS(NS,'svg'); g.setAttribute('viewBox','0 0 100 66'); g.setAttribute('class','adorno'); g.setAttribute('aria-hidden','true');
+    g.innerHTML='<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+(DIBUJO[n]||'')+'</g>'; return g; }
+  function solecito(){ var g=document.createElementNS(NS,'svg'); g.setAttribute('viewBox','0 0 200 200'); g.setAttribute('aria-hidden','true'); g.innerHTML='<use href="#sol"/>'; return g; }
+
   function muestra(H){
-    $('candado').hidden=true;
-    pon($('t-album'),H.titulo||'Nuestro 2026');
-    if(H.intro){ pon($('intro'),H.intro); $('intro').hidden=false; }
-    if(H.final){ var z=$('despedida'); z.appendChild(nodo('p','',H.final)); if(H.amor) z.appendChild(nodo('strong','',H.amor)); if(H.firma) z.appendChild(nodo('span','',H.firma)); z.hidden=false; }
-    // cada foto se descifra al acercarse a la pantalla
-    var ojo=new IntersectionObserver(function(es){ es.forEach(function(v){
-      if(!v.isIntersecting) return; ojo.unobserve(v.target);
-      var i=v.target.firstChild;
-      abre(i.dataset.src).then(function(b){ i.src=URL.createObjectURL(new Blob([b],{type:i.dataset.tipo})); }).catch(function(){ ojo.observe(v.target); });
-    }); },{root:$('album'),rootMargin:'900px 0px'});
-    H.meses.forEach(function(m){
-      var a=nodo('article',m.sobrio?'mes sobrio':'mes'), h=nodo('h3','',m.mes); if(m.titulo) h.appendChild(nodo('small','',m.titulo)); a.appendChild(h);
-      var g=nodo('div','fotos');
-      (m.fotos||[]).forEach(function(f){
+    var L=$('libro'), P=[], n=0;
+    function pagina(clase,tono){ var e=nodo('section','pagina '+(P.length%2?'der':'izq')+(clase?' '+clase:'')); e.style.setProperty('--tono',tono||TONO.azul); P.push(e); L.appendChild(e); return e; }
+    function numera(e){ n++; var q=nodo('p','num'); q.appendChild(nodo('span','',String(n))); e.appendChild(q); }
+    function centro(e){ var q=nodo('div','centro'); e.appendChild(q); return q; }
+    var ORD=['primero','segundo','tercero','cuarto','quinto','sexto','séptimo','octavo'];
+
+    centro(pagina('guarda')).appendChild(solecito());
+    var t=centro(pagina('',TONO.rojo)), nom=nodo('h3');
+    t.appendChild(nodo('p','erase','Érase una vez'));
+    nom.appendChild(nodo('span','','Malena')); nom.appendChild(nodo('i','','y')); nom.appendChild(nodo('span','','Mikel')); t.appendChild(nom);
+    t.appendChild(solecito());
+    if(H.intro) t.appendChild(nodo('p','ded',H.intro));
+    t.appendChild(nodo('p','pista','Desliza para pasar la página'));
+
+    H.meses.forEach(function(m,k){
+      var tono=m.sobrio?TONO.gris:(k%2?TONO.rojo:TONO.azul), a=pagina('',tono), c=nodo('header','titulo');
+      c.appendChild(nodo('p','','Capítulo '+ORD[k])); c.appendChild(nodo('h3','',m.titulo)); c.appendChild(nodo('p','',m.mes)); a.appendChild(c);
+      var z=nodo('div','lamina'), g=nodo('div','l-'+m.lamina); z.appendChild(g); a.appendChild(z); numera(a);
+      m.fotos.forEach(function(f){
         var i;
-        if(f.video){
-          i=document.createElement('video'); i.width=f.w; i.height=f.h; i.muted=true; i.loop=true; i.playsInline=true; i.autoplay=!quieto;
-          i.setAttribute('muted',''); i.setAttribute('playsinline',''); i.setAttribute('aria-label',f.alt||'');
-          i.style.aspectRatio=f.w+'/'+f.h; i.dataset.tipo='video/mp4';
-        } else { i=new Image(f.w,f.h); i.alt=f.alt||''; i.decoding='async'; i.dataset.tipo='image/webp'; }
-        i.dataset.src=f.src;
-        var b=nodo('button',f.ancha?'ancha':''); b.type='button'; b.setAttribute('aria-expanded','false'); b.appendChild(i); g.appendChild(b); ojo.observe(b);
-        b.addEventListener('click',function(){
-          if(f.video){ if(i.paused) i.play(); else i.pause(); return; }
-          b.setAttribute('aria-expanded',String(b.getAttribute('aria-expanded')!=='true'));
-        });
+        if(f.video){ i=document.createElement('video'); i.muted=i.loop=i.playsInline=true; i.setAttribute('muted',''); i.setAttribute('playsinline',''); i.setAttribute('disablepictureinpicture',''); i.setAttribute('aria-label',f.alt||''); i.dataset.tipo='video/mp4'; }
+        else { i=new Image(); i.alt=f.alt||''; i.draggable=false; i.dataset.tipo='image/webp'; }
+        if(f.pos) i.style.objectPosition=f.pos;
+        i.dataset.src=f.src; g.appendChild(i);
       });
-      if(g.firstChild) a.appendChild(g);
-      var t=nodo('div','texto'); (m.texto||[]).forEach(function(p){ t.appendChild(nodo('p','',p)); }); a.appendChild(t);
-      $('meses').appendChild(a);
+      var b=pagina('',tono), r=nodo('div','relato'), d=nodo('div'); r.appendChild(d); b.appendChild(r); numera(b);
+      m.texto.forEach(function(x,j){ d.appendChild(nodo('p',j?'':'letra',x)); });
+      d.appendChild(dibujo(m.dibujo));
     });
-    $('album').scrollTop=0;
+
+    var f1=centro(pagina('',TONO.azul)), par=new Image(); par.src='pareja.webp'; par.alt=''; par.draggable=false;
+    f1.appendChild(par); f1.appendChild(nodo('p','ahora',H.final));
+    var f2=centro(pagina('',TONO.rojo));
+    f2.appendChild(nodo('p','amor',H.amor)); f2.appendChild(nodo('p','firma',H.firma)); f2.appendChild(solecito());
+
+    cuento=hazLibro(P);
+    L.hidden=false; $('album').classList.remove('cerrado');
+    document.fonts.ready.then(cuento.coloca); cuento.coloca();
+    $('palabra').blur();
+    var tapa=$('candado');
+    if(quieto||!tapa.animate){ tapa.hidden=true; return; }
+    tapa.animate([{transform:'rotateY(0)'},{transform:'rotateY(-112deg)'}],{duration:1100,easing:'cubic-bezier(.5,0,.3,1)'}).onfinish=function(){ tapa.hidden=true; };
+  }
+
+  // Pasar páginas: la hoja sigue al dedo
+  function hazLibro(P){
+    var E=$('escena'), doble=matchMedia('(min-width:820px) and (min-aspect-ratio:11/10) and (min-height:560px)'), pos=1, lado=0, av=0, ocupado=false, raf=0;
+    var paso=function(){ return doble.matches?2:1; };
+    function ini(){ return doble.matches?0:1; }
+    function hay(d){ var q=pos+d*paso(); return q>=ini() && q<P.length; }
+    function carga(){
+      for(var k=pos-2;k<pos+paso()+3;k++) if(P[k]) P[k].querySelectorAll('[data-src]').forEach(function(i){
+        var u=i.dataset.src; i.removeAttribute('data-src');
+        abre(u).then(function(b){ i.src=URL.createObjectURL(new Blob([b],{type:i.dataset.tipo})); if(i.play) videos(); }).catch(function(){ i.dataset.src=u; });
+      });
+    }
+    function videos(){ P.forEach(function(e,k){ var v=e.querySelector('video'); if(!v) return;
+      if(k>=pos && k<pos+paso()){ if(!quieto||v.currentTime===0){ var q=v.play(); if(q) q.catch(function(){}); } } else v.pause(); }); }
+    function ajusta(e){
+      var r=e.querySelector('.relato'); if(!r) return;
+      var cabe=function(){ return r.scrollHeight<=r.clientHeight+1; }, t;
+      r.classList.remove('sinadorno');
+      for(t=24;t>=18;t-=.5){ r.style.fontSize=t+'px'; if(cabe()) return; }
+      r.classList.add('sinadorno');
+      for(t=21;t>=15;t-=.5){ r.style.fontSize=t+'px'; if(cabe()) return; }
+    }
+    function pinta(){
+      P.forEach(function(e,k){ var v=k>=pos&&k<pos+paso(); e.classList.toggle('ver',v); e.style.transform=''; e.style.zIndex=v?2:0; e.style.filter=''; e.setAttribute('aria-hidden',String(!v)); });
+      $('atras').disabled=!hay(-1); $('sigue').disabled=!hay(1);
+      pon($('donde'),(doble.matches?pos/2+1:pos)+' de '+(doble.matches?P.length/2:P.length-1));
+      carga(); videos();
+    }
+    function coloca(){
+      if(doble.matches) pos-=pos%2; else if(pos<1) pos=1;
+      pinta(); P.forEach(ajusta);
+    }
+    function prepara(d){
+      lado=d; var q=pos+d*paso();
+      for(var k=0;k<paso();k++){ var e=P[q+k]; e.classList.add('ver'); e.style.zIndex=1; }
+      if(!doble.matches && d<0) P[q].style.zIndex=3;
+      if(doble.matches){ P[d>0?pos+1:pos].style.zIndex=3; P[d>0?q:q+1].style.zIndex=4; }
+      gira(0);
+    }
+    function pone(e,g){ e.style.transform='rotateY('+g+'deg)'; e.style.filter='brightness('+(1-Math.min(.28,Math.abs(g)/330))+')'; }
+    function gira(a){
+      av=a; var q=pos+lado*paso();
+      if(!doble.matches){ if(lado>0) pone(P[pos],-a*100); else pone(P[q],-(1-a)*100); return; }
+      var va=P[lado>0?pos+1:pos], viene=P[lado>0?q:q+1];
+      va.style.visibility=a<.5?'':'hidden'; viene.style.visibility=a<.5?'hidden':'';
+      pone(va,-lado*Math.min(a,.5)*180); pone(viene,lado*(1-Math.max(a,.5))*180);
+    }
+    function acaba(si){
+      ocupado=true; var de=av, a=si?1:0, t0=0, dur=quieto?0:180+420*Math.abs(a-de);
+      cancelAnimationFrame(raf);
+      raf=requestAnimationFrame(function f(t){
+        if(!t0) t0=t; var u=dur?Math.min(1,(t-t0)/dur):1; u=1-Math.pow(1-u,2.6);
+        gira(de+(a-de)*u);
+        if(u<1){ raf=requestAnimationFrame(f); return; }
+        P.forEach(function(e){ e.style.visibility=''; });
+        if(si) pos+=lado*paso(); lado=0; ocupado=false; pinta();
+      });
+    }
+    function pasa(d){ if(ocupado||lado||!hay(d)) return; prepara(d); acaba(true); }
+
+    var x0=null,y0=0,t0=0,id=null;
+    E.addEventListener('pointerdown',function(e){ if(ocupado||!$('candado').hidden||e.button) return; x0=e.clientX;y0=e.clientY;t0=e.timeStamp;id=e.pointerId; });
+    E.addEventListener('pointermove',function(e){
+      if(x0===null||e.pointerId!==id) return;
+      var dx=e.clientX-x0, dy=e.clientY-y0;
+      if(!lado){
+        if(Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.2) return;
+        var d=dx<0?1:-1; if(!hay(d)){ x0=null; return; }
+        prepara(d); try{ E.setPointerCapture(id); }catch(q){}
+      }
+      gira(Math.max(0,Math.min(1,-lado*dx/(E.clientWidth*(doble.matches?.7:.85)))));
+    });
+    function suelta(e){
+      if(x0===null||e.pointerId!==id) return;
+      var dx=e.clientX-x0, v=Math.abs(dx)/Math.max(1,e.timeStamp-t0); x0=null;
+      if(lado) acaba(e.type!=='pointercancel' && -lado*dx>0 && (av>.3||(v>.35&&av>.04)));
+    }
+    E.addEventListener('pointerup',suelta); E.addEventListener('pointercancel',suelta);
+    E.addEventListener('dragstart',function(e){ e.preventDefault(); });
+    $('atras').addEventListener('click',function(){ pasa(-1); });
+    $('sigue').addEventListener('click',function(){ pasa(1); });
+    $('album').addEventListener('keydown',function(e){ if(e.key==='ArrowRight') pasa(1); if(e.key==='ArrowLeft') pasa(-1); });
+    addEventListener('resize',function(){ if($('album').open && !lado) coloca(); });
+    return {coloca:coloca,pasa:pasa};
   }
 
   // Si se publica una versión nueva con la página abierta, se recarga sola (nunca cerca de la medianoche)
